@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075b46"><meta name="description" content="منصة التبادل الثقافي للتدريب على اختبارات القبول والمنح">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>منصة التبادل الثقافي</title>
+</head>
+<body>
+<div id="login" class="login-screen">
+  <div class="login-card">
+    <div class="logo">🎓</div><p class="eyebrow">بوابتك للاستعداد والتميز</p>
+    <h1>منصة التبادل الثقافي</h1><p class="muted">سجّل الدخول للوصول إلى النماذج والاختبارات</p>
+    <label for="studentName">اسم الطالب</label><input id="studentName" autocomplete="name" placeholder="اكتب اسمك">
+    <label for="accessCode">رمز الدخول</label><input id="accessCode" inputmode="numeric" type="password" placeholder="أدخل رمز الدخول">
+    <button id="loginBtn" class="primary full">دخول المنصة</button><p id="loginError" class="error"></p>
+    <small>رمز الدخول مخصص من إدارة المنصة.</small>
+  </div>
+</div>
+<div id="app" class="hidden">
+<header class="topbar"><div class="brand"><span class="brand-icon">🎓</span><div><b>التبادل الثقافي</b><small>منصة الاستعداد للقبول</small></div></div><button id="logoutBtn" class="ghost">خروج</button></header>
+<main>
+<section class="welcome"><div><span class="eyebrow light">مرحباً بك</span><h2 id="welcomeName">طالبنا العزيز</h2><p>خطوة اليوم تصنع فرصة الغد.</p></div><div class="welcome-mark">✦</div></section>
+<section class="stats"><article><b id="testsCount">0</b><span>اختبارات مكتملة</span></article><article><b id="bestScore">—</b><span>أفضل نتيجة</span></article><article><b>3</b><span>ملفات امتحانات</span></article></section>
+<nav class="tabs"><button class="tab active" data-view="home">الرئيسية</button><button class="tab" data-view="library">مكتبة النماذج</button><button class="tab" data-view="practice">تدريب سريع</button><button class="tab" data-view="progress">إنجازاتي</button><button class="tab admin-tab" data-view="admin">الإدارة</button></nav>
+<section id="homeView" class="view">
+ <div class="section-head"><div><span class="eyebrow">ابدأ رحلتك</span><h2>ماذا تريد أن تنجز اليوم؟</h2></div></div>
+ <div class="feature-grid">
+  <button class="feature" data-go="library"><span>📚</span><b>تصفح النماذج</b><small>امتحانات سابقة بصيغتها الأصلية</small></button>
+  <button class="feature" data-go="practice"><span>✍️</span><b>تدرب الآن</b><small>أسئلة تدريبية مع تصحيح فوري</small></button>
+  <button class="feature" data-go="progress"><span>📈</span><b>تابع تقدمك</b><small>نتائجك ومحاولاتك السابقة</small></button>
+ </div>
+ <div class="notice"><b>💡 نصيحة دراسية</b><p>ابدأ بحل نموذج كامل في وقت محدد، ثم راجع أخطاءك وسجّل الموضوعات التي تحتاج إلى تقوية.</p></div>
+</section>
+<section id="libraryView" class="view hidden">
+ <div class="section-head"><div><span class="eyebrow">المصادر المرفوعة</span><h2>مكتبة نماذج الاختبارات</h2></div></div>
+ <div class="pdf-list">
+  <article class="pdf-card"><div class="pdf-icon">PDF</div><div><b>امتحان التبادل الثقافي 2021/2022</b><p>3 صفحات • إنجليزي، كيمياء، رياضيات</p><a href="pdfs/model-2021.pdf" target="_blank">فتح الملف</a></div></article>
+  <article class="pdf-card"><div class="pdf-icon">PDF</div><div><b>نماذج التبادل الثقافي 2023/2024</b><p>4 صفحات • إنجليزي، رياضيات، كيمياء</p><a href="pdfs/models-2023-2024.pdf" target="_blank">فتح الملف</a></div></article>
+  <article class="pdf-card"><div class="pdf-icon">PDF</div><div><b>نماذج التبادل الثقافي 2024/2025</b><p>14 صفحة • نماذج متعددة للمواد</p><a href="pdfs/models-2024-2025.pdf" target="_blank">فتح الملف</a></div></article>
+ </div>
+ <p class="muted small">تم إدراج الملفات الأصلية كما رُفعت. بعض الصفحات صور ممسوحة ضوئياً؛ لم تُحوّل جميع أسئلتها تلقائياً إلى بنك أسئلة.</p>
+</section>
+<section id="practiceView" class="view hidden">
+ <div class="section-head"><div><span class="eyebrow">اختبر معلوماتك</span><h2>تدريب سريع</h2></div></div>
+ <div class="filters"><label>المادة<select id="subject"><option value="all">كل المواد</option><option value="English">اللغة الإنجليزية</option><option value="Chemistry">الكيمياء</option><option value="Math">الرياضيات</option></select></label><button id="startQuiz" class="primary">ابدأ الاختبار</button></div>
+ <div id="quizArea" class="quiz-area"><div class="empty">اختر المادة ثم اضغط «ابدأ الاختبار» لبدء مجموعة تدريبية.</div></div>
+</section>
+<section id="progressView" class="view hidden">
+ <div class="section-head"><div><span class="eyebrow">ملفك الدراسي</span><h2>إنجازاتي</h2></div></div><div id="history" class="history"></div>
+</section>
+<section id="adminView" class="view hidden">
+ <div class="section-head"><div><span class="eyebrow">لوحة الإدارة</span><h2>إدارة المنصة</h2></div></div>
+ <div class="notice"><b>إعدادات الوصول</b><p>رمز الدخول الحالي مضبوط على 1200 داخل نسخة العرض. غيّره قبل النشر العام، ولا تعتمد على رمز ثابت داخل تطبيق يعمل دون خادم للتحكم في بيانات حساسة.</p></div>
+ <div class="admin-box"><label for="newCode">تغيير رمز الدخول لهذه الجلسة/المتصفح</label><input id="newCode" inputmode="numeric" placeholder="الرمز الجديد"><button id="changeCode" class="primary">حفظ الرمز</button><p id="adminMsg" class="muted"></p></div>
+ <div class="admin-box"><b>محتوى المنصة</b><p>ملفات PDF الأصلية مضافة إلى المكتبة. بنك الأسئلة التجريبي قابل للتوسعة، ويجب تدقيق الإجابات وإضافة بقية أسئلة النماذج قبل اعتماد اختبارات رسمية.</p></div>
+</section>
+</main><footer>منصة التبادل الثقافي <span>نسخة أولية قابلة للتطوير</span></footer>
+</div>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "منصة التبادل الثقافي",
+  "short_name": "التبادل الثقافي",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#075b46",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
